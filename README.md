@@ -1,6 +1,6 @@
 # Nida's Birthday Wonderland 💗🎂
 
-Website ulang tahun interaktif spesial untuk **Nida Aulina** (lahir **1 Januari 2001**, merayakan usia **26 tahun** pada **1 Januari 2027**).
+Website ulang tahun interaktif spesial untuk **Nida Aulina**.
 
 Dibangun sebagai single-page interactive mini-game tanpa backend, tanpa database, tanpa login—langsung siap dijalankan dan dipublikasikan ke **GitHub Pages**!
 
