@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-script: "Pacifico", "Fredoka", cursive;
+  --font-body: "Nunito", ui-rounded, system-ui, sans-serif;
+
+  --color-pink-blush: #ffe4f1;
+  --color-pink-soft: #ffb7d5;
+  --color-pink-berry: #f472b6;
+  --color-pink-deep: #db2777;
+  --color-lavender-mist: #f3e8ff;
+  --color-lavender-soft: #d8b4fe;
+  --color-purple-dream: #a855f7;
+  --color-purple-ink: #4a2559;
+  --color-cream-white: #fffaf7;
+  --color-gold-glow: #fcd34d;
+  --color-gold-soft: #f59e0b;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    color: var(--color-purple-ink);
+    background-color: #fde4f0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+    position: relative;
+  }
+
+  button {
+    cursor: pointer;
+    font-family: var(--font-display);
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 180ms ease-out,
+      background-color 180ms ease-out,
+      border-color 180ms ease-out,
+      opacity 180ms ease-out;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 3px solid #7e22ce;
+    outline-offset: 3px;
+  }
+}
+
+/* Wonderlands dynamic backdrops */
+.wonderland-bg {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.78) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(253, 230, 138, 0.42) 0%, transparent 38%),
+    radial-gradient(circle at 78% 82%, rgba(216, 180, 254, 0.52) 0%, transparent 45%),
+    radial-gradient(circle at 18% 86%, rgba(255, 183, 213, 0.62) 0%, transparent 46%),
+    linear-gradient(155deg, #fff5fa 0%, #fce1ef 34%, #efe0ff 70%, #fff7ec 100%);
+  transition: background 900ms ease;
+}
+
+.wonderland-bg-celebration {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(254, 240, 138, 0.65) 0%, transparent 42%),
+    radial-gradient(circle at 84% 20%, rgba(244, 114, 182, 0.45) 0%, transparent 40%),
+    radial-gradient(circle at 22% 84%, rgba(192, 132, 252, 0.52) 0%, transparent 44%),
+    radial-gradient(circle at 82% 84%, rgba(253, 186, 116, 0.48) 0%, transparent 42%),
+    linear-gradient(145deg, #ffe2f1 0%, #f9d1ec 28%, #e4ccff 58%, #ffefd2 84%, #ffe5f2 100%);
+}
+
+/* Glassmorphism surfaces */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 248, 252, 0.54) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 45px -16px rgba(168, 85, 247, 0.22),
+    0 6px 18px -6px rgba(244, 114, 182, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 24px -10px rgba(147, 51, 234, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Candy glossy primary button */
+.btn-wonder {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff7eb6 0%, #c084fc 62%, #f472b6 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 12px 28px -8px rgba(219, 39, 119, 0.42),
+    0 4px 10px -2px rgba(168, 85, 247, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.48);
+  text-shadow: 0 1px 2px rgba(112, 26, 117, 0.25);
+}
+
+.btn-wonder::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.36) 46%,
+    transparent 68%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-wonder:hover:not(:disabled) {
+  box-shadow:
+    0 16px 34px -8px rgba(219, 39, 119, 0.52),
+    0 6px 14px -2px rgba(168, 85, 247, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+.btn-wonder:hover:not(:disabled)::before {
+  transform: translateX(110%);
+}
+
+.btn-wonder:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 52%, #f59e0b 100%);
+  color: #5c2d0c;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 10px 24px -8px rgba(217, 119, 6, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-gold:hover:not(:disabled) {
+  box-shadow:
+    0 14px 30px -8px rgba(217, 119, 6, 0.54),
+    inset 0 2px 0 rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+}
+
+.btn-soft {
+  background: rgba(255, 255, 255, 0.82);
+  color: #6b21a8;
+  border: 2px solid rgba(244, 114, 182, 0.42);
+  box-shadow:
+    0 8px 20px -10px rgba(168, 85, 247, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: rgba(244, 114, 182, 0.8);
+  box-shadow: 0 12px 24px -10px rgba(219, 39, 119, 0.28);
+  transform: translateY(-2px);
+}
+
+/* Text gradient helper */
+.text-magic {
+  background: linear-gradient(125deg, #db2777 0%, #9333ea 52%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lined cute paper for Nida's letter */
+.letter-paper {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 29px,
+      rgba(244, 114, 182, 0.14) 29px,
+      rgba(244, 114, 182, 0.14) 30px
+    ),
+    linear-gradient(180deg, #fffdf9 0%, #fff6fb 100%);
+  box-shadow:
+    0 18px 38px -14px rgba(126, 34, 206, 0.2),
+    0 4px 12px -4px rgba(244, 114, 182, 0.16),
+    inset 0 0 0 1px rgba(251, 207, 232, 0.85);
+}
+
+/* Draggable surface safety */
+.draggable-item {
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+}
+
+/* Gentle CSS ambient animations (opt-in to motion) */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes twinkle-gentle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  33% {
+    transform: scale(0.95, 1.07) rotate(2deg);
+  }
+  66% {
+    transform: scale(1.04, 0.96) rotate(-1deg);
+  }
+}
+
+@keyframes halo-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    opacity: 0.8;
+    transform: translate(0, 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift, 8px), -54px) scale(2.1);
+  }
+}
+
+@keyframes marquee-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-slow {
+    animation: float-slow var(--float-dur, 6s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+
+  .animate-twinkle {
+    animation: twinkle-gentle var(--twinkle-dur, 3.2s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+  }
+
+  .animate-flame {
+    transform-origin: 50% 85%;
+    animation: flame-flicker 0.85s ease-in-out infinite;
+  }
+
+  .animate-halo {
+    animation: halo-pulse 1.9s ease-in-out infinite;
+  }
+
+  .animate-smoke {
+    animation: smoke-rise 1.6s ease-out forwards;
+  }
+
+  .animate-shimmer-text {
+    background-size: 220% 220%;
+    animation: marquee-shimmer 4.5s ease-in-out infinite;
+  }
+}
+
+.motion-paused .animate-float-slow,
+.motion-paused .animate-twinkle,
+.motion-paused .animate-halo {
+  animation-play-state: paused !important;
+}
+
+/* Visually hidden helper for screen reader announcements */
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom cute scrollbar for long letter on tiny screens */
+.cute-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cute-scroll::-webkit-scrollbar-track {
+  background: rgba(244, 114, 182, 0.1);
+  border-radius: 999px;
+}
+
+.cute-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 114, 182, 0.45);
+  border-radius: 999px;
+}
